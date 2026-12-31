@@ -17,6 +17,9 @@
           src="assets/images/login-hero.jpg"
           alt="A peaceful sunlit coastal cliff overlooking turquoise water and distant mountains"
           class="auth-visual-image"
+          width="864"
+          height="1152"
+          fetchpriority="high"
         />
         <div class="auth-visual-overlay">
           <div class="brand auth-visual-brand">
@@ -119,6 +122,7 @@
                   class="password-toggle"
                   aria-label="Show password"
                   aria-pressed="false"
+                  aria-controls="password"
                 >
                   <!-- Eye icon (shown when password is hidden) -->
                   <svg
@@ -160,7 +164,7 @@
             </div>
 
             <!-- Feedback message for demo submission / guest link -->
-            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            <p id="formStatus" class="form-status" role="status"></p>
 
             <button type="submit" class="btn-primary">Log in (Demo)</button>
           </form>
