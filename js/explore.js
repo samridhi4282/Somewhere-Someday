@@ -30,6 +30,15 @@ function clearPageNotice() {
   pageNotice.classList.remove("is-visible");
 }
 
+function closeMenu() {
+  if (!menuToggle || !mainNav || !menuOpenIcon || !menuCloseIcon) return;
+  mainNav.classList.remove("is-open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation menu");
+  menuOpenIcon.hidden = false;
+  menuCloseIcon.hidden = true;
+}
+
 // 1. Mobile navigation toggle
 if (menuToggle && mainNav && menuOpenIcon && menuCloseIcon) {
   menuToggle.addEventListener("click", function () {
@@ -42,6 +51,14 @@ if (menuToggle && mainNav && menuOpenIcon && menuCloseIcon) {
     );
     menuOpenIcon.hidden = isOpen;
     menuCloseIcon.hidden = !isOpen;
+  });
+
+  // Close menu with Escape key and return focus to the hamburger button
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 }
 
@@ -91,6 +108,7 @@ if (searchForm && searchInput) {
 if (wishlistNavLink) {
   wishlistNavLink.addEventListener("click", function (event) {
     event.preventDefault();
+    closeMenu();
     showPageNotice(
       "The Wishlist page (wishlist.html) will be built in Milestone 6, after we add destination cards and LocalStorage."
     );
