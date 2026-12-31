@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in — Somewhere Someday</title>
+
+    <!-- Shared base styles first, then page-specific styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <!-- Left / Top Visual Inspiration Panel -->
+      <section class="auth-visual" aria-label="Travel inspiration">
+        <img
+          src="assets/images/login-hero.jpg"
+          alt="A peaceful sunlit coastal cliff overlooking turquoise water and distant mountains"
+          class="auth-visual-image"
+        />
+        <div class="auth-visual-overlay">
+          <div class="brand auth-visual-brand">
+            <span class="brand-icon" aria-hidden="true">
+              <!-- Minimal compass icon (inline SVG, no external dependency) -->
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </span>
+            <span>Somewhere Someday</span>
+          </div>
+
+          <div class="auth-visual-copy">
+            <p class="auth-tagline">Collect the places you dream of visiting.</p>
+            <p class="auth-caption">
+              Discover beaches, mountains, cities, and hidden nature escapes — all
+              in one calm wishlist.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right / Bottom Login Form Panel -->
+      <section class="auth-panel" aria-labelledby="login-heading">
+        <div class="auth-card">
+          <h1 id="login-heading" class="auth-heading">Welcome back</h1>
+          <p class="auth-subtitle">
+            Sign in to preview your travel wishlist experience.
+          </p>
+
+          <!-- Transparent notice: this is a frontend demo only -->
+          <div class="demo-notice" role="note">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>
+              <strong>Frontend demo only:</strong> There is no backend server
+              yet. Do not enter a real password — nothing is authenticated or
+              saved to LocalStorage.
+            </span>
+          </div>
+
+          <!-- novalidate lets our JS display consistent custom error messages -->
+          <form id="loginForm" class="login-form" novalidate>
+            <!-- Email Input -->
+            <div class="form-group">
+              <label for="email" class="form-label">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                aria-describedby="emailError"
+                required
+              />
+              <p id="emailError" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <!-- Password Input + Show/Hide Toggle -->
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input"
+                  placeholder="Enter at least 6 characters"
+                  autocomplete="current-password"
+                  aria-describedby="passwordError"
+                  required
+                />
+                <button
+                  type="button"
+                  id="togglePassword"
+                  class="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <!-- Eye icon (shown when password is hidden) -->
+                  <svg
+                    id="eyeOpenIcon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <!-- Eye-off icon (hidden initially via HTML hidden attribute) -->
+                  <svg
+                    id="eyeClosedIcon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    hidden
+                  >
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+              <p id="passwordError" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <!-- Feedback message for demo submission / guest link -->
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+
+            <button type="submit" class="btn-primary">Log in (Demo)</button>
+          </form>
+
+          <div class="auth-divider">or</div>
+
+          <a href="explore.html" id="guestLink" class="guest-link">
+            <span>Continue exploring as a guest</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Load script at the bottom so HTML elements exist before JS queries them -->
+    <script src="js/login.js"></script>
+  </body>
+</html>
