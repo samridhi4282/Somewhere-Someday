@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore — Somewhere Someday</title>
+
+    <!-- Shared base styles first, then page-specific styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/explore.css" />
+  </head>
+  <body>
+    <!-- Sticky Top Navigation -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="explore.html" class="brand nav-brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </span>
+          <span>Somewhere Someday</span>
+        </a>
+
+        <!-- Mobile hamburger toggle (hidden on desktop) -->
+        <button
+          type="button"
+          id="menuToggle"
+          class="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <svg
+            id="menuOpenIcon"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg
+            id="menuCloseIcon"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            hidden
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+          <a href="explore.html" class="nav-link is-active" aria-current="page">
+            Explore
+          </a>
+          <a href="wishlist.html" id="wishlistNavLink" class="nav-link nav-wishlist">
+            <span>Wishlist</span>
+            <span id="wishlistCount" class="wishlist-badge" aria-label="0 saved destinations">
+              0
+            </span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <!-- Temporary notice shown when clicking Wishlist before Milestone 6 -->
+      <p id="pageNotice" class="page-notice" role="status"></p>
+
+      <!-- Hero Section with Search Area -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <img
+          src="assets/images/explore-hero.jpg"
+          alt="A serene mountain lake reflecting sunlit peaks at golden sunrise"
+          class="hero-image"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+        />
+        <div class="hero-overlay">
+          <p class="hero-eyebrow">Curated escapes · India &amp; Worldwide</p>
+          <h1 id="hero-heading" class="hero-heading">Find your next someday</h1>
+          <p class="hero-subtitle">
+            Browse calm beaches, misty mountains, vibrant cities, and quiet nature
+            retreats — save the places that stay on your mind.
+          </p>
+
+          <!-- Visually appealing search bar (live filtering connects in Milestone 4) -->
+          <form id="searchForm" class="search-bar" role="search">
+            <label for="searchInput" class="sr-only">Search destinations by name</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search destinations (e.g., Goa, Kyoto, Ladakh)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="search-button">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Category Filter Pills (actual filtering connects in Milestone 4) -->
+      <section class="filters-section" aria-label="Filter destinations by category">
+        <div class="category-bar" role="group" aria-label="Destination categories">
+          <button
+            type="button"
+            class="category-pill is-active"
+            data-category="All"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="category-pill"
+            data-category="Beach"
+            aria-pressed="false"
+          >
+            Beach
+          </button>
+          <button
+            type="button"
+            class="category-pill"
+            data-category="Mountain"
+            aria-pressed="false"
+          >
+            Mountain
+          </button>
+          <button
+            type="button"
+            class="category-pill"
+            data-category="City"
+            aria-pressed="false"
+          >
+            City
+          </button>
+          <button
+            type="button"
+            class="category-pill"
+            data-category="Nature"
+            aria-pressed="false"
+          >
+            Nature
+          </button>
+        </div>
+      </section>
+
+      <!-- Destinations Area (cards render dynamically in Milestone 3) -->
+      <section class="destinations-section" aria-labelledby="destinations-heading">
+        <div class="section-header">
+          <h2 id="destinations-heading" class="section-heading">
+            Explore destinations
+          </h2>
+          <p id="resultsLabel" class="results-label">Category: All</p>
+        </div>
+
+        <div id="destinationsGrid" class="destinations-grid">
+          <div class="milestone-placeholder">
+            <p class="placeholder-title">Destination cards arrive in Milestone 3</p>
+            <p class="placeholder-text">
+              Next, we will create an organized JavaScript data list with 12+
+              Indian and international destinations and render the card grid
+              dynamically right here.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">Somewhere Someday · Travel wishlist project</p>
+        <a href="index.html" class="footer-link">Back to login</a>
+      </div>
+    </footer>
+
+    <script src="js/explore.js"></script>
+  </body>
+</html>

@@ -1,0 +1,435 @@
+/* =========================================================
+   Somewhere Someday — Explore Page Styles (Mobile-First)
+   Covers: sticky responsive navbar, hero banner, search bar,
+   category filter pills, and destinations section shell.
+   ========================================================= */
+
+/* ---------- Sticky Header & Navbar ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 1rem;
+}
+
+.nav-brand:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Mobile menu button (hidden on tablet/desktop) */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.menu-toggle:hover {
+  background-color: var(--color-surface-muted);
+}
+
+/* Mobile dropdown navigation panel (closed by default) */
+.main-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1.25rem 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 10px 24px rgba(31, 36, 33, 0.08);
+}
+
+.main-nav.is-open {
+  display: flex;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-link.is-active {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.nav-wishlist {
+  gap: 0.55rem;
+}
+
+.wishlist-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background-color: var(--color-text);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Main Page Wrapper & Temporary Notice ---------- */
+.page-main {
+  padding-top: 1.25rem;
+  padding-bottom: 3.5rem;
+}
+
+.page-notice {
+  display: none;
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-soft);
+  border: 1px solid #edc9be;
+  color: #7c3522;
+  font-size: 0.9rem;
+}
+
+.page-notice.is-visible {
+  display: block;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  position: relative;
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: #2f3e38;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 360px;
+  padding: 2.25rem 1.25rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 27, 24, 0.35) 0%,
+    rgba(20, 27, 24, 0.56) 100%
+  );
+  color: #ffffff;
+}
+
+.hero-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-heading {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+
+.hero-subtitle {
+  margin: 0 0 1.65rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 48ch;
+}
+
+/* ---------- Search Bar inside Hero ---------- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  padding: 0.4rem;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.75rem;
+  padding-right: 0.4rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0.65rem 0.5rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.search-input::placeholder {
+  color: #828884;
+}
+
+.search-input:focus {
+  outline: 2px solid transparent;
+}
+
+.search-bar:focus-within {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16), var(--shadow-focus);
+}
+
+.search-button {
+  flex-shrink: 0;
+  padding: 0.65rem 1.15rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.search-button:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* ---------- Category Filter Pills ---------- */
+.filters-section {
+  margin-top: 1.75rem;
+}
+
+.category-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+}
+
+.category-pill {
+  flex-shrink: 0;
+  padding: 0.58rem 1.15rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.category-pill:hover {
+  border-color: var(--color-text);
+}
+
+.category-pill.is-active {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  color: #ffffff;
+}
+
+/* ---------- Destinations Section Shell ---------- */
+.destinations-section {
+  margin-top: 1.75rem;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.results-label {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.milestone-placeholder {
+  grid-column: 1 / -1;
+  padding: 2.5rem 1.5rem;
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.placeholder-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.placeholder-text {
+  margin: 0 auto;
+  max-width: 52ch;
+  font-size: 0.94rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  padding: 1.5rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.footer-copy {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.footer-link {
+  font-weight: 600;
+}
+
+/* ---------- Tablet & Desktop ---------- */
+@media (min-width: 640px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+  }
+
+  .nav-link {
+    padding: 0.55rem 0.95rem;
+  }
+
+  .hero,
+  .hero-overlay {
+    min-height: 430px;
+  }
+
+  .hero-heading {
+    font-size: 2.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .search-button {
+    padding: 0.72rem 1.45rem;
+  }
+
+  .category-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .page-main {
+    padding-top: 1.75rem;
+  }
+
+  .hero,
+  .hero-overlay {
+    min-height: 470px;
+  }
+
+  .hero-heading {
+    font-size: 3.1rem;
+  }
+}

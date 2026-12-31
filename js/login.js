@@ -19,7 +19,6 @@ const togglePasswordButton = document.querySelector("#togglePassword");
 const eyeOpenIcon = document.querySelector("#eyeOpenIcon");
 const eyeClosedIcon = document.querySelector("#eyeClosedIcon");
 const formStatus = document.querySelector("#formStatus");
-const guestLink = document.querySelector("#guestLink");
 
 const MIN_PASSWORD_LENGTH = 6;
 
@@ -113,8 +112,7 @@ const hasRequiredElements =
   togglePasswordButton &&
   eyeOpenIcon &&
   eyeClosedIcon &&
-  formStatus &&
-  guestLink;
+  formStatus;
 
 if (!hasRequiredElements) {
   console.error("Login page setup failed: one or more required HTML IDs are missing.");
@@ -167,17 +165,13 @@ if (!hasRequiredElements) {
     showStatusMessage(
       "Demo validation passed for " +
         userEmail +
-        ". No real login happened and no password was stored. Once we build the Explore page in the next milestone, this will take you there.",
+        ". No real login happened and no password was stored. ",
       "is-success"
     );
-  });
 
-  // 4. Temporary guest-link handler until explore.html exists in Milestone 2
-  guestLink.addEventListener("click", function (event) {
-    event.preventDefault();
-    showStatusMessage(
-      "Guest mode selected! We haven't built explore.html yet — once you approve the Login Page, that will be our very next milestone.",
-      "is-info"
-    );
+    const exploreNextLink = document.createElement("a");
+    exploreNextLink.href = "explore.html";
+    exploreNextLink.textContent = "Continue to Explore →";
+    formStatus.appendChild(exploreNextLink);
   });
 }
