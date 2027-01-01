@@ -1,10 +1,11 @@
 // =========================================================
-// Somewhere Someday — Explore Page Script (Milestone 3)
+// Somewhere Someday — Explore Page Script (Milestone 4)
 // Handles:
 //   1. Mobile navigation menu toggle & Escape close
 //   2. Dynamic destination card rendering from DESTINATIONS array
-//   3. Category pill active-state toggle (filtering connects in Milestone 4)
-//   4. Temporary notices for search, heart button, and Wishlist link
+//   3. Live case-insensitive search + category filtering (combined)
+//   4. Empty state with Reset Filters button
+//   5. Temporary notices for heart button (Milestone 5) & Wishlist (Milestone 6)
 // =========================================================
 
 const menuToggle = document.querySelector("#menuToggle");
@@ -19,7 +20,7 @@ const searchInput = document.querySelector("#searchInput");
 const wishlistNavLink = document.querySelector("#wishlistNavLink");
 const pageNotice = document.querySelector("#pageNotice");
 
-// Trusted static SVG markup for the heart icon (contains zero user data)
+// Trusted static SVG markup (contains zero user data)
 const HEART_ICON_SVG =
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" ' +
   'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
@@ -27,6 +28,17 @@ const HEART_ICON_SVG =
   '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06' +
   'a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06' +
   'a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
+
+const SEARCH_EMPTY_SVG =
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" ' +
+  'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
+  'stroke-linejoin="round" aria-hidden="true">' +
+  '<circle cx="11" cy="11" r="8"></circle>' +
+  '<line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
+
+// --- Filter State (Single Source of Truth) ---
+let activeCategory = "All";
+let searchQuery = "";
 
 // --- Helper Functions ---
 
@@ -49,6 +61,34 @@ function closeMenu() {
   menuToggle.setAttribute("aria-label", "Open navigation menu");
   menuOpenIcon.hidden = false;
   menuCloseIcon.hidden = true;
+}
+
+function setActiveCategoryButton(categoryName) {
+  categoryButtons.forEach(function (button) {
+    const isMatch = (button.dataset.category || "All") === categoryName;
+    button.classList.toggle("is-active", isMatch);
+    button.setAttribute("aria-pressed", String(isMatch));
+  });
+}
+
+// Return destinations matching BOTH activeCategory and searchQuery
+function getFilteredDestinations() {
+  if (typeof DESTINATIONS === "undefined" || !Array.isArray(DESTINATIONS)) {
+    return [];
+  }
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  return DESTINATIONS.filter(function (destination) {
+    const matchesCategory =
+      activeCategory === "All" || destination.category === activeCategory;
+
+    const matchesSearch =
+      normalizedQuery === "" ||
+      destination.name.toLowerCase().includes(normalizedQuery);
+
+    return matchesCategory && matchesSearch;
+  });
 }
 
 // Build one destination card safely using DOM methods (no innerHTML for data text)
@@ -114,9 +154,78 @@ function createDestinationCard(destination) {
   return card;
 }
 
-// Render an array of destination objects into #destinationsGrid
+// Build a calm, helpful empty state when zero destinations match
+function createEmptyState() {
+  const wrapper = document.createElement("div");
+  wrapper.className = "empty-state";
+
+  const icon = document.createElement("div");
+  icon.className = "empty-state-icon";
+  icon.innerHTML = SEARCH_EMPTY_SVG;
+
+  const heading = document.createElement("h3");
+  heading.className = "empty-state-title";
+  heading.textContent = "No destinations found";
+
+  const message = document.createElement("p");
+  message.className = "empty-state-text";
+
+  const trimmedQuery = searchQuery.trim();
+  if (trimmedQuery !== "" && activeCategory !== "All") {
+    message.textContent =
+      'No ' +
+      activeCategory +
+      ' destinations match "' +
+      trimmedQuery +
+      '". Try another name or reset your filters.';
+  } else if (trimmedQuery !== "") {
+    message.textContent =
+      'We could not find any destination named "' +
+      trimmedQuery +
+      '". Try searching for Goa, Kyoto, or Ladakh.';
+  } else {
+    message.textContent =
+      'No destinations are available in the "' +
+      activeCategory +
+      '" category right now.';
+  }
+
+  const resetButton = document.createElement("button");
+  resetButton.type = "button";
+  resetButton.className = "empty-state-button";
+  resetButton.textContent = "Reset filters";
+  resetButton.addEventListener("click", resetFilters);
+
+  wrapper.appendChild(icon);
+  wrapper.appendChild(heading);
+  wrapper.appendChild(message);
+  wrapper.appendChild(resetButton);
+
+  return wrapper;
+}
+
+// Update #resultsLabel with readable singular/plural & category context
+function updateResultsLabel(count) {
+  if (!resultsLabel) return;
+  const noun = count === 1 ? "destination" : "destinations";
+
+  if (activeCategory === "All") {
+    resultsLabel.textContent = "Showing " + count + " " + noun;
+  } else {
+    resultsLabel.textContent =
+      "Showing " + count + " " + activeCategory + " " + noun;
+  }
+}
+
+// Render an array of destination objects (or empty state) into #destinationsGrid
 function renderDestinations(destinationsList) {
   if (!destinationsGrid) return;
+
+  if (destinationsList.length === 0) {
+    destinationsGrid.replaceChildren(createEmptyState());
+    updateResultsLabel(0);
+    return;
+  }
 
   const fragment = document.createDocumentFragment();
 
@@ -127,12 +236,28 @@ function renderDestinations(destinationsList) {
 
   // Replace previous content cleanly in one DOM update
   destinationsGrid.replaceChildren(fragment);
+  updateResultsLabel(destinationsList.length);
+}
 
-  if (resultsLabel) {
-    const count = destinationsList.length;
-    const noun = count === 1 ? "destination" : "destinations";
-    resultsLabel.textContent = "Showing " + count + " " + noun;
+// Single coordinator: recompute filtered list and re-render UI
+function applyFiltersAndRender() {
+  const filteredDestinations = getFilteredDestinations();
+  renderDestinations(filteredDestinations);
+}
+
+// Reset search and category back to defaults
+function resetFilters() {
+  activeCategory = "All";
+  searchQuery = "";
+
+  if (searchInput) {
+    searchInput.value = "";
+    searchInput.focus();
   }
+
+  setActiveCategoryButton("All");
+  clearPageNotice();
+  applyFiltersAndRender();
 }
 
 // --- Event Listeners ---
@@ -159,27 +284,36 @@ if (menuToggle && mainNav && menuOpenIcon && menuCloseIcon) {
   });
 }
 
-// 2. Category pill visual selection (filtering connects in Milestone 4)
+// 2. Category filter pills (combined with live search)
 categoryButtons.forEach(function (button) {
   button.addEventListener("click", function () {
-    categoryButtons.forEach(function (otherButton) {
-      otherButton.classList.remove("is-active");
-      otherButton.setAttribute("aria-pressed", "false");
-    });
-
-    button.classList.add("is-active");
-    button.setAttribute("aria-pressed", "true");
-
-    const selectedCategory = button.dataset.category || "All";
-    showPageNotice(
-      'Selected "' +
-        selectedCategory +
-        '". Live category filtering will connect in Milestone 4.'
-    );
+    activeCategory = button.dataset.category || "All";
+    setActiveCategoryButton(activeCategory);
+    clearPageNotice();
+    applyFiltersAndRender();
   });
 });
 
-// 3. Temporary heart-button handler (event delegation; saving connects in Milestone 5)
+// 3. Live dynamic search (fires on every keystroke, paste, or native clear "x")
+if (searchInput) {
+  searchInput.addEventListener("input", function () {
+    searchQuery = searchInput.value;
+    clearPageNotice();
+    applyFiltersAndRender();
+  });
+}
+
+// Handle Enter / Search button click cleanly without reloading the page
+if (searchForm && searchInput) {
+  searchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    searchQuery = searchInput.value;
+    clearPageNotice();
+    applyFiltersAndRender();
+  });
+}
+
+// 4. Temporary heart-button handler (event delegation; saving connects in Milestone 5)
 if (destinationsGrid) {
   destinationsGrid.addEventListener("click", function (event) {
     const heartButton = event.target.closest(".heart-button");
@@ -190,28 +324,6 @@ if (destinationsGrid) {
       "Wishlist saving for " +
         destinationName +
         " (with LocalStorage persistence) connects in Milestone 5."
-    );
-  });
-}
-
-// 4. Temporary search submit feedback (live filtering connects in Milestone 4)
-if (searchForm && searchInput) {
-  searchForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const query = searchInput.value.trim();
-
-    if (query === "") {
-      showPageNotice(
-        "Type a destination name (like Goa, Kyoto, or Ladakh). Live search connects in Milestone 4."
-      );
-      searchInput.focus();
-      return;
-    }
-
-    showPageNotice(
-      'You searched for "' +
-        query +
-        '". Live search filtering connects in Milestone 4.'
     );
   });
 }
@@ -229,7 +341,7 @@ if (wishlistNavLink) {
 
 // --- Initial Render ---
 if (typeof DESTINATIONS !== "undefined" && Array.isArray(DESTINATIONS)) {
-  renderDestinations(DESTINATIONS);
+  applyFiltersAndRender();
 } else {
   console.error("DESTINATIONS data failed to load. Check js/destinations.js script tag.");
   if (resultsLabel) {
