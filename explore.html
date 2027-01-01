@@ -186,25 +186,16 @@
         </div>
       </section>
 
-      <!-- Destinations Area (cards render dynamically in Milestone 3) -->
+      <!-- Destinations Area (rendered dynamically from js/destinations.js) -->
       <section class="destinations-section" aria-labelledby="destinations-heading">
         <div class="section-header">
           <h2 id="destinations-heading" class="section-heading">
             Explore destinations
           </h2>
-          <p id="resultsLabel" class="results-label">Category: All</p>
+          <p id="resultsLabel" class="results-label">Loading destinations...</p>
         </div>
 
-        <div id="destinationsGrid" class="destinations-grid">
-          <div class="milestone-placeholder">
-            <p class="placeholder-title">Destination cards arrive in Milestone 3</p>
-            <p class="placeholder-text">
-              Next, we will create an organized JavaScript data list with 12+
-              Indian and international destinations and render the card grid
-              dynamically right here.
-            </p>
-          </div>
-        </div>
+        <div id="destinationsGrid" class="destinations-grid"></div>
       </section>
     </main>
 
@@ -215,6 +206,8 @@
       </div>
     </footer>
 
+    <!-- Load destination data BEFORE explore.js so DESTINATIONS is defined -->
+    <script src="js/destinations.js"></script>
     <script src="js/explore.js"></script>
   </body>
 </html>
