@@ -58,17 +58,18 @@ function getWishlistIds() {
   }
 }
 
-// Safely save sanitized wishlist IDs as JSON text in LocalStorage
+// Safely save sanitized wishlist IDs as JSON text in LocalStorage.
+// Returns true if saved successfully, false if storage write failed.
 function saveWishlistIds(ids) {
   const cleanIds = sanitizeWishlistIds(ids);
 
   try {
     localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(cleanIds));
+    return true;
   } catch (error) {
     console.warn("Could not save wishlist to LocalStorage:", error);
+    return false;
   }
-
-  return cleanIds;
 }
 
 // Check if a specific destination ID is currently saved
@@ -95,10 +96,19 @@ function toggleWishlistId(destinationId) {
     isSaved = true;
   }
 
-  const savedIds = saveWishlistIds(updatedIds);
+  const didSave = saveWishlistIds(updatedIds);
+
+  if (!didSave) {
+    return {
+      ok: false,
+      ids: currentIds,
+      isSaved: alreadySaved,
+    };
+  }
 
   return {
-    ids: savedIds,
+    ok: true,
+    ids: updatedIds,
     isSaved: isSaved,
   };
 }

@@ -107,7 +107,7 @@ function getFilteredDestinations() {
 }
 
 // Build one destination card safely using DOM methods (no innerHTML for data text)
-function createDestinationCard(destination) {
+function createDestinationCard(destination, savedIds) {
   const card = document.createElement("article");
   card.className = "destination-card";
 
@@ -132,7 +132,7 @@ function createDestinationCard(destination) {
   heartButton.dataset.name = destination.name;
   heartButton.innerHTML = HEART_ICON_SVG;
 
-  const isSaved = isInWishlist(destination.id);
+  const isSaved = Array.isArray(savedIds) && savedIds.includes(destination.id);
   applyHeartButtonState(heartButton, destination.name, isSaved);
 
   media.appendChild(image);
@@ -243,10 +243,13 @@ function renderDestinations(destinationsList) {
     return;
   }
 
+  // Read LocalStorage once per render instead of once per card
+  const savedIds =
+    typeof getWishlistIds === "function" ? getWishlistIds() : [];
   const fragment = document.createDocumentFragment();
 
   destinationsList.forEach(function (destination) {
-    const cardElement = createDestinationCard(destination);
+    const cardElement = createDestinationCard(destination, savedIds);
     fragment.appendChild(cardElement);
   });
 
@@ -337,10 +340,22 @@ if (destinationsGrid) {
 
     const destinationId = heartButton.dataset.id;
     const destinationName = heartButton.dataset.name || "destination";
-    if (!destinationId) return;
+    if (!destinationId || typeof toggleWishlistId !== "function") return;
 
     const result = toggleWishlistId(destinationId);
+    if (!result.ok) {
+      showPageNotice(
+        "Could not update your wishlist — your browser may be blocking LocalStorage."
+      );
+      return;
+    }
+
+    clearPageNotice();
     applyHeartButtonState(heartButton, destinationName, result.isSaved);
+    heartButton.classList.remove("is-popping");
+    if (result.isSaved) {
+      heartButton.classList.add("is-popping");
+    }
     updateWishlistBadge(wishlistCount, wishlistSrText);
   });
 }
@@ -357,7 +372,11 @@ if (wishlistNavLink) {
 }
 
 // --- Initial Render ---
-updateWishlistBadge(wishlistCount, wishlistSrText);
+if (typeof updateWishlistBadge === "function") {
+  updateWishlistBadge(wishlistCount, wishlistSrText);
+} else {
+  console.error("Wishlist storage helpers failed to load. Check js/wishlist-storage.js script tag.");
+}
 
 if (typeof DESTINATIONS !== "undefined" && Array.isArray(DESTINATIONS)) {
   applyFiltersAndRender();

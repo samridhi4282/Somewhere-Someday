@@ -413,7 +413,12 @@
 
 .heart-button.is-saved svg {
   fill: currentColor;
-  animation: heartPop 260ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heart-button.is-popping svg {
+    animation: heartPop 260ms ease;
+  }
 }
 
 @keyframes heartPop {
