@@ -1,11 +1,12 @@
 // =========================================================
-// Somewhere Someday — Explore Page Script (Milestone 4)
+// Somewhere Someday — Explore Page Script (Milestone 5)
 // Handles:
 //   1. Mobile navigation menu toggle & Escape close
 //   2. Dynamic destination card rendering from DESTINATIONS array
 //   3. Live case-insensitive search + category filtering (combined)
 //   4. Empty state with Reset Filters button
-//   5. Temporary notices for heart button (Milestone 5) & Wishlist (Milestone 6)
+//   5. Wishlist heart toggle + live navbar badge via LocalStorage
+//   6. Temporary notice for Wishlist page link (Milestone 6)
 // =========================================================
 
 const menuToggle = document.querySelector("#menuToggle");
@@ -18,6 +19,8 @@ const destinationsGrid = document.querySelector("#destinationsGrid");
 const searchForm = document.querySelector("#searchForm");
 const searchInput = document.querySelector("#searchInput");
 const wishlistNavLink = document.querySelector("#wishlistNavLink");
+const wishlistCount = document.querySelector("#wishlistCount");
+const wishlistSrText = document.querySelector("#wishlistSrText");
 const pageNotice = document.querySelector("#pageNotice");
 
 // Trusted static SVG markup (contains zero user data)
@@ -71,6 +74,18 @@ function setActiveCategoryButton(categoryName) {
   });
 }
 
+// Keep a heart button's visual & accessible state in sync with saved status
+function applyHeartButtonState(heartButton, destinationName, isSaved) {
+  heartButton.classList.toggle("is-saved", isSaved);
+  heartButton.setAttribute("aria-pressed", String(isSaved));
+  heartButton.setAttribute(
+    "aria-label",
+    isSaved
+      ? "Remove " + destinationName + " from wishlist"
+      : "Save " + destinationName + " to wishlist"
+  );
+}
+
 // Return destinations matching BOTH activeCategory and searchQuery
 function getFilteredDestinations() {
   if (typeof DESTINATIONS === "undefined" || !Array.isArray(DESTINATIONS)) {
@@ -115,9 +130,10 @@ function createDestinationCard(destination) {
   heartButton.className = "heart-button";
   heartButton.dataset.id = destination.id;
   heartButton.dataset.name = destination.name;
-  heartButton.setAttribute("aria-label", "Save " + destination.name + " to wishlist");
-  heartButton.setAttribute("aria-pressed", "false");
   heartButton.innerHTML = HEART_ICON_SVG;
+
+  const isSaved = isInWishlist(destination.id);
+  applyHeartButtonState(heartButton, destination.name, isSaved);
 
   media.appendChild(image);
   media.appendChild(categoryBadge);
@@ -313,18 +329,19 @@ if (searchForm && searchInput) {
   });
 }
 
-// 4. Temporary heart-button handler (event delegation; saving connects in Milestone 5)
+// 4. Wishlist heart-button toggle (event delegation + LocalStorage persistence)
 if (destinationsGrid) {
   destinationsGrid.addEventListener("click", function (event) {
     const heartButton = event.target.closest(".heart-button");
     if (!heartButton) return;
 
-    const destinationName = heartButton.dataset.name || "this destination";
-    showPageNotice(
-      "Wishlist saving for " +
-        destinationName +
-        " (with LocalStorage persistence) connects in Milestone 5."
-    );
+    const destinationId = heartButton.dataset.id;
+    const destinationName = heartButton.dataset.name || "destination";
+    if (!destinationId) return;
+
+    const result = toggleWishlistId(destinationId);
+    applyHeartButtonState(heartButton, destinationName, result.isSaved);
+    updateWishlistBadge(wishlistCount, wishlistSrText);
   });
 }
 
@@ -334,12 +351,14 @@ if (wishlistNavLink) {
     event.preventDefault();
     closeMenu();
     showPageNotice(
-      "The Wishlist page (wishlist.html) will be built in Milestone 6, after we add LocalStorage persistence."
+      "The Wishlist page (wishlist.html) will be built in Milestone 6 — your saved heart IDs are already persisted in LocalStorage!"
     );
   });
 }
 
 // --- Initial Render ---
+updateWishlistBadge(wishlistCount, wishlistSrText);
+
 if (typeof DESTINATIONS !== "undefined" && Array.isArray(DESTINATIONS)) {
   applyFiltersAndRender();
 } else {

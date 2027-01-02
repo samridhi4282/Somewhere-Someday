@@ -405,6 +405,29 @@
   transform: scale(0.95);
 }
 
+/* Saved wishlist heart state toggled by JavaScript */
+.heart-button.is-saved {
+  background-color: #ffffff;
+  color: var(--color-accent);
+}
+
+.heart-button.is-saved svg {
+  fill: currentColor;
+  animation: heartPop 260ms ease;
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 .card-body {
   display: flex;
   flex-direction: column;

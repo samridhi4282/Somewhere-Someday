@@ -82,7 +82,7 @@
           <a href="wishlist.html" id="wishlistNavLink" class="nav-link nav-wishlist">
             <span>Wishlist</span>
             <span id="wishlistCount" class="wishlist-badge">0</span>
-            <span class="sr-only">saved destinations</span>
+            <span id="wishlistSrText" class="sr-only">saved destinations</span>
           </a>
         </nav>
       </div>
@@ -208,8 +208,9 @@
       </div>
     </footer>
 
-    <!-- Load destination data BEFORE explore.js so DESTINATIONS is defined -->
+    <!-- Script order matters: data -> shared storage helpers -> page logic -->
     <script src="js/destinations.js"></script>
+    <script src="js/wishlist-storage.js"></script>
     <script src="js/explore.js"></script>
   </body>
 </html>
