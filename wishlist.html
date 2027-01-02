@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Saved Destinations — Somewhere Someday</title>
+
+    <!-- Shared base + Explore card/navbar styles + Wishlist page header styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/explore.css" />
+    <link rel="stylesheet" href="css/wishlist.css" />
+  </head>
+  <body>
+    <!-- Sticky Top Navigation (same structure as Explore) -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="explore.html" class="brand nav-brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </span>
+          <span>Somewhere Someday</span>
+        </a>
+
+        <!-- Mobile hamburger toggle -->
+        <button
+          type="button"
+          id="menuToggle"
+          class="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <svg
+            id="menuOpenIcon"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg
+            id="menuCloseIcon"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            hidden
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+          <a href="explore.html" class="nav-link">Explore</a>
+          <a
+            href="wishlist.html"
+            class="nav-link nav-wishlist is-active"
+            aria-current="page"
+          >
+            <span>Wishlist</span>
+            <span id="wishlistCount" class="wishlist-badge">0</span>
+            <span id="wishlistSrText" class="sr-only">saved destinations</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <!-- Shown only if LocalStorage write fails -->
+      <p id="pageNotice" class="page-notice" role="status"></p>
+
+      <!-- Wishlist Page Header -->
+      <section class="wishlist-hero" aria-labelledby="wishlist-heading">
+        <a href="explore.html" class="back-link">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Explore</span>
+        </a>
+
+        <div class="wishlist-header-row">
+          <div>
+            <h1 id="wishlist-heading" class="wishlist-heading">
+              Your Saved Destinations
+            </h1>
+            <p class="wishlist-subtitle">
+              A calm collection of the places you want to visit someday. Saved
+              right in this browser — tap any heart to remove it.
+            </p>
+          </div>
+          <p id="savedCountLabel" class="saved-count" aria-live="polite">
+            0 saved destinations
+          </p>
+        </div>
+      </section>
+
+      <!-- Saved Destinations Grid (reuses Explore card design) -->
+      <section aria-labelledby="saved-grid-heading">
+        <h2 id="saved-grid-heading" class="sr-only">Saved destination cards</h2>
+        <div id="wishlistGrid" class="destinations-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">Somewhere Someday · Travel wishlist project</p>
+        <a href="explore.html" class="footer-link">Explore destinations</a>
+      </div>
+    </footer>
+
+    <!-- Script order: data -> storage -> shared card builder -> wishlist page logic -->
+    <script src="js/destinations.js"></script>
+    <script src="js/wishlist-storage.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/wishlist.js"></script>
+  </body>
+</html>
